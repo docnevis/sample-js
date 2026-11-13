@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "decisions": [
+    {
+      "doc": "docs/api.md",
+      "kind": "incomplete",
+      "fact_type": "error_class",
+      "names": [
+        "taskflowerror"
+      ],
+      "block": "77a15daae14cfd30",
+      "reason": "The list is meant to show only the subclasses of TaskflowError. The paragraph right before it (line 34) already describes TaskflowError as the base class that extends Error, and line 40 explains how to catch it. Adding it to the list would repeat that.",
+      "by": "claude-opus-5-5",
+      "date": "2026-10-31"
+    }
+  ]
+}
