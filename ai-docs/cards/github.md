@@ -1,7 +1,7 @@
 ---
 module: .github/
-files: 1
-source: 5f5341085a2aaeb4
+files: 2
+source: aa6e5760fa9e30ac
 generated_by: DocNevis (claude-haiku-5-5)
 ---
 
@@ -13,7 +13,8 @@ GitHub Actions workflow that runs the docnevis/docnevis action to check document
 
 ## Key files
 
-- `.github/workflows/docs.yml`: Only file in this module. Defines the Docs workflow, its triggers, workflow-level permissions, a concurrency group, the docnevis job, the docnevis/docnevis@v1 action inputs (mode, fail-on) and env (ANTHROPIC_API_KEY).
+- `.github/workflows/docs.yml`: Defines the Docs workflow, its triggers, workflow-level permissions, a concurrency group, the docnevis job, the docnevis/docnevis@v0.1.0 action inputs (mode, fail-on) and env (ANTHROPIC_API_KEY).
+- `.github/dependabot.yml`: Weekly Dependabot config for the github-actions ecosystem. Opens a pull request when an Action this repository uses (such as docnevis/docnevis) has a new release.
 
 ## Public surface
 
@@ -21,7 +22,7 @@ GitHub Actions workflow that runs the docnevis/docnevis action to check document
 - Triggers: pull_request (all PRs) and push to branch main
 - Concurrency group: docs-${{ github.ref }}, cancel-in-progress only for pull_request events
 - Job id: docnevis (runs on ubuntu-latest)
-- Action: docnevis/docnevis@v1 with inputs mode and fail-on
+- Action: docnevis/docnevis@v0.1.0 with inputs mode and fail-on
 - Secrets read: ANTHROPIC_API_KEY
 - Permissions: contents: write, pull-requests: write
 - Checkout: actions/checkout@v7 with fetch-depth: 0
@@ -37,5 +38,5 @@ The workflow runs on every pull request and on pushes to main. Runs are serialis
 - The concurrency group keys on github.ref, and cancel-in-progress is tied to pull_request. Changing either changes whether a push run can cancel or be cancelled, and whether pull request runs on the same branch interfere with each other.
 - The write permissions are declared at workflow level. The file does not show which token the action uses to write to other repositories, so narrow or extend permissions with care.
 - The workflow relies on the ANTHROPIC_API_KEY repository secret existing. Without it the action cannot call the API.
-- docnevis/docnevis is pinned to @v1, so action behaviour can change without any change in this repo. Pinning to a full commit SHA is a separate decision.
-- Version pins such as actions/checkout@v7 are copied as written. Check them before editing.
+- docnevis/docnevis is pinned to @v0.1.0, so action behaviour can change without any change in this repo. Pinning to a full commit SHA is a separate decision.
+- Version pins such as actions/checkout@v7 are copied as written. Check them before editing. Dependabot (`.github/dependabot.yml`) opens pull requests that bump these pins, so they can change through those PRs as well as by hand.
