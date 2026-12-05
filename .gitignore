@@ -1,0 +1,6 @@
+node_modules/
+coverage/
+*.log
+
+# DocNevis cache of AI answers (the rest of .docnevis/ is committed)
+.docnevis/cache/

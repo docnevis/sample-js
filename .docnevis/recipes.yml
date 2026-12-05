@@ -1,0 +1,147 @@
+# DocNevis recipes: search rules written by AI and accepted only after they
+# reproduced the AI's verified facts exactly.
+# Re-learn with `docnevis recipes learn`.
+version: 1
+recipes:
+- fact_type: cli_command
+  glob: src/**/*.js
+  pattern: '^  (?P<name>\w+): \{\n[\s\S]*?^    async (?P<handler>\w+)\('
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 92e0a3fb9993597bc8a9ccfb6b98636b2a8ad162
+    facts: 10
+    date: '2026-10-31'
+- fact_type: cli_command
+  glob: src/**/*.js
+  pattern: ^export async function (?P<handler>\w+)\([\s\S]*?\['(?P<name>[\w-]+)', '-h', '--help'\]\.includes\(
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 92e0a3fb9993597bc8a9ccfb6b98636b2a8ad162
+    facts: 10
+    date: '2026-10-31'
+- fact_type: cli_option
+  glob: src/cli.js
+  pattern: '^[ \t]+''?(?P<name>[A-Za-z][\w-]*)''?: \{ type: ''(?P<type>\w+)''(?:, short: ''(?P<alias>\w)'')?'
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 92e0a3fb9993597bc8a9ccfb6b98636b2a8ad162
+    facts: 11
+    date: '2026-10-31'
+- fact_type: public_export
+  glob: src/index.js
+  pattern: (?<=^export \{[\w ,]*)\b(?P<name>\w+)(?=[\w ,]*\} from '(?P<source_module>[^'\n]+)')
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 92e0a3fb9993597bc8a9ccfb6b98636b2a8ad162
+    facts: 20
+    date: '2026-10-31'
+- fact_type: public_export
+  glob: src/storage.js
+  pattern: ^export const (?P<name>\w+) = (?P<signature>[^;\n]+);
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 92e0a3fb9993597bc8a9ccfb6b98636b2a8ad162
+    facts: 20
+    date: '2026-10-31'
+- fact_type: public_export
+  glob: src/storage.js
+  pattern: ^export (?P<kind>function) (?P<signature>(?P<name>\w+)\([^)\n]*\))
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 92e0a3fb9993597bc8a9ccfb6b98636b2a8ad162
+    facts: 20
+    date: '2026-10-31'
+- fact_type: public_export
+  glob: src/storage.js
+  pattern: ^export (?P<kind>class) (?P<name>\w+)
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 92e0a3fb9993597bc8a9ccfb6b98636b2a8ad162
+    facts: 20
+    date: '2026-10-31'
+- fact_type: public_export
+  glob: src/taskManager.js
+  pattern: ^export (?P<kind>const) (?P<name>\w+)
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 92e0a3fb9993597bc8a9ccfb6b98636b2a8ad162
+    facts: 20
+    date: '2026-10-31'
+- fact_type: public_export
+  glob: src/taskManager.js
+  pattern: ^export (?P<kind>function) (?P<signature>(?P<name>\w+)\([^)\n]*\))
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 92e0a3fb9993597bc8a9ccfb6b98636b2a8ad162
+    facts: 20
+    date: '2026-10-31'
+- fact_type: public_export
+  glob: src/taskManager.js
+  pattern: ^export (?P<kind>class) (?P<name>\w+)
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 92e0a3fb9993597bc8a9ccfb6b98636b2a8ad162
+    facts: 20
+    date: '2026-10-31'
+- fact_type: task_field
+  glob: src/task.js
+  pattern: '^ {4}(?P<name>[A-Za-z_$][\w$]*)(?: = ''?(?P<default>[^'',\n]+)''?)?,$'
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 92e0a3fb9993597bc8a9ccfb6b98636b2a8ad162
+    facts: 8
+    date: '2026-10-31'
+- fact_type: error_class
+  glob: src/**/*.js
+  pattern: ^export class (?P<name>\w+) extends (?P<extends>[\w.]+)\s*\{(?:[ \t]*\n[ \t]*constructor\([^)\n]*\)\s*\{[
+    \t]*\n[ \t]*super\(`(?P<message>[^`\n]*)`)?
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 92e0a3fb9993597bc8a9ccfb6b98636b2a8ad162
+    facts: 4
+    date: '2026-10-31'
+- fact_type: storage_setting
+  glob: src/storage.js
+  pattern: ^export const (?P<name>[A-Z][A-Z0-9_]*) = '?(?P<default>[^';\n]*)'?;
+  exclude:
+    name: .*(?:_VARIABLE|_ENV)
+  written_by: claude-opus-5-5
+  verified:
+    commit: 92e0a3fb9993597bc8a9ccfb6b98636b2a8ad162
+    facts: 4
+    date: '2026-10-31'
+- fact_type: storage_setting
+  glob: src/storage.js
+  pattern: ^export const (?P<name>[A-Z][A-Z0-9_]*(?:_VARIABLE|_ENV)) = '(?P<env_var>[^'\n]*)';
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 92e0a3fb9993597bc8a9ccfb6b98636b2a8ad162
+    facts: 4
+    date: '2026-10-31'
+- fact_type: storage_setting
+  glob: src/storage.js
+  pattern: ^export function (?P<name>\w+)\(\w+ = process\.env\) \{\n[ \t]*return \w+\[\w+\] \|\| (?P<default>[^;\n]+);
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 92e0a3fb9993597bc8a9ccfb6b98636b2a8ad162
+    facts: 4
+    date: '2026-10-31'
+no_facts:
+  cli_command:
+  - bin/taskflow.js
+  public_export:
+  - src/task.js
