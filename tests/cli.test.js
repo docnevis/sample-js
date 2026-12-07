@@ -106,6 +106,19 @@ describe('cli', () => {
     assert.doesNotMatch(today.stdout, /Plan trip/);
   });
 
+  it('lists the open tasks due in the next 7 days', async () => {
+    assert.match((await invoke('week')).stdout, /Nothing due in the next 7 days/);
+    await invoke('add', 'Pay rent', '-d', '2026-10-28');
+    await invoke('add', 'Plan trip', '-d', '2026-11-03');
+    await invoke('add', 'Renew passport', '-d', '2026-11-04');
+    await invoke('add', 'Old bill', '-d', '2026-10-27');
+    const week = (await invoke('week')).stdout;
+    assert.match(week, /Pay rent/);
+    assert.match(week, /Plan trip/);
+    assert.doesNotMatch(week, /Renew passport/);
+    assert.doesNotMatch(week, /Old bill/);
+  });
+
   it('lists the tags of open tasks', async () => {
     assert.match((await invoke('tags')).stdout, /No tags on open tasks/);
     await invoke('add', 'Book dentist', '-t', 'health');
