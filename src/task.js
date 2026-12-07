@@ -158,6 +158,16 @@ export class Task {
     return !this.isDone && this.due === formatLocalDate(now);
   }
 
+  isDueWithin(days, now = new Date()) {
+    const last = new Date(now.getFullYear(), now.getMonth(), now.getDate() + days - 1);
+    return (
+      !this.isDone &&
+      this.due !== null &&
+      this.due >= formatLocalDate(now) &&
+      this.due <= formatLocalDate(last)
+    );
+  }
+
   hasTag(tag) {
     return this.tags.includes(String(tag).trim().toLowerCase().replace(/^#/, ''));
   }

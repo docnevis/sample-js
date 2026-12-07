@@ -25,6 +25,7 @@ commands:
   stats            [--json]
   tags
   today
+  week
   next
   clear
   help
@@ -217,6 +218,13 @@ const COMMANDS = {
     async run(manager, _parsed, output, now) {
       const due = manager.list({ status: 'todo' }).filter((task) => task.isDueToday(now));
       output(due.length === 0 ? 'Nothing due today' : formatTasks(due, now));
+    },
+  },
+
+  week: {
+    async run(manager, _parsed, output, now) {
+      const due = manager.list({ status: 'todo' }).filter((task) => task.isDueWithin(7, now));
+      output(due.length === 0 ? 'Nothing due in the next 7 days' : formatTasks(due, now));
     },
   },
 
