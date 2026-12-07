@@ -2,6 +2,19 @@
   "version": 1,
   "decisions": [
     {
+      "doc": "README.md",
+      "kind": "unknown",
+      "fact_type": "public_export",
+      "names": [
+        "exitok"
+      ],
+      "block": "1966b368c184461b",
+      "reason": "The code has no public export named `EXIT_OK`, and the facts do not show what replaced it. The current exports include no exit-code constant, and `EXIT_ERROR` and `EXIT_USAGE` are missing from that list too. A person must decide whether these are internal names that should be dropped from the sentence (keeping the 0/1/2 values), whether they were renamed, or whether they should be exported.",
+      "by": "claude-opus-5-5",
+      "date": "2026-12-07",
+      "open": true
+    },
+    {
       "doc": "docs/api.md",
       "kind": "incomplete",
       "fact_type": "error_class",
