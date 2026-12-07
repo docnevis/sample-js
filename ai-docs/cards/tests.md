@@ -1,7 +1,7 @@
 ---
 module: tests/
 files: 3
-source: ad9c4f086ee195ea
+source: ac99ed84df766b9a
 generated_by: DocNevis (claude-haiku-5-5)
 ---
 
@@ -39,5 +39,5 @@ Each test file is a node:test suite using node:assert/strict. The CLI tests buil
 - Rollback behaviour is tested by passing a fake storage object whose save() throws; in-memory state must be restored after a failed complete() or remove().
 - CLI tests match exact whitespace in the table output with regexes; column spacing changes will break them.
 - The tags command test expects the message 'No tags on open tasks' when there are none, and counts only open tasks, so changes to tags output or done-task filtering break it.
-- The test for missing task ids in cli.test.js has an extra leading space of indentation before its it() call, which is inconsistent with the rest of the file.
+- The test named 'reports missing tasks without changing anything' in cli.test.js checks that removing a nonexistent id (9) fails with 'no task with id 9' and leaves other tasks intact. Its it() call has an extra leading space of indentation, which is inconsistent with the rest of the file.
 - The first CLI test expects 'add' with an invalid date to return EXIT_ERROR and print 'invalid date', but the add command is passed a title made of several words plus options; argument parsing is part of what is being tested.

@@ -60,6 +60,7 @@ For details, see docs/cli.md (commands and options), docs/api.md (the library AP
 - `tags`
 - `today`
 - `undo`
+- `week`
 <!-- docnevis:end -->
 
 ## Contributing

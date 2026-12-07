@@ -66,6 +66,7 @@ For details, see docs/cli.md (commands and options), docs/api.md (the library AP
 - `tags`
 - `today`
 - `undo`
+- `week`
 
 ## Contributing
 
@@ -103,7 +104,7 @@ Public exports of the taskflow package and the errors it throws.
 | `STATUSES` | constant | ['todo', 'done'] | src/task.js |
 | `STORAGE_VERSION` | constant | 1 | src/storage.js |
 | `StorageError` | class | (message, options) | src/errors.js |
-| `Task` | class | ({ id, title, priority = 'medium', tags = [], due = null, status = 'todo', createdAt = new Date(), completedAt = null }) | src/task.js |
+| `Task` | class | constructor({ id, title, priority = 'medium', tags = [], due = null, status = 'todo', createdAt = new Date(), completedAt = null }) | src/task.js |
 | `TaskflowError` | class | (message, options) | src/errors.js |
 | `TaskManager` | class | (storage, { clock = () => new Date() } = {}) | src/taskManager.js |
 | `validateState` | function | validateState(state) | src/storage.js |
@@ -168,6 +169,7 @@ Every taskflow subcommand and option, with its arguments and defaults.
 | `tags` | none | Lists tags on open tasks with their counts, sorted by count. | run |
 | `today` | none | Shows open tasks that are due today. | run |
 | `undo` | <id...> | Reopens one or more completed tasks. | run |
+| `week` | none | Lists open tasks due within the next 7 days. | run |
 
 ## Options
 
@@ -346,8 +348,8 @@ taskflow is a task manager for Node.js 18.18 or newer. You can use it as a comma
 
 ## What the code defines
 
-- **cli_command** (13): A subcommand the taskflow CLI accepts (e.g. add, list, done), identified from argument parsing or command dispatch logic. Documented in `README.md`, `docs/cli.md`, `docs/data-model.md`.
-  `add`, `clear`, `done`, `edit`, `help`, `list`, `next`, `remove`, `search`, `stats`, `tags`, `today`, `undo`
+- **cli_command** (14): A subcommand the taskflow CLI accepts (e.g. add, list, done), identified from argument parsing or command dispatch logic. Documented in `README.md`, `docs/cli.md`, `docs/data-model.md`.
+  `add`, `clear`, `done`, `edit`, `help`, `list`, `next`, `remove`, `search`, `stats`, `tags`, `today`, `undo`, `week`
 - **cli_option** (12): A command-line flag or option parsed by the CLI, including its short/long form and default value. Documented in `README.md`, `docs/cli.md`, `docs/data-model.md`.
   `all`, `clear-due`, `clear-tags`, `done`, `due`, `file`, `json`, `overdue`, `priority`, `sort`, `tag`, `title`
 - **public_export** (20): A function, class, or constant exported from the package entry point or re-exported modules that forms the public library API. Documented in `README.md`, `docs/api.md`, `docs/data-model.md`.
@@ -504,7 +506,7 @@ Taskflow core library and CLI for managing a personal to-do list stored as JSON:
 - parseDueDate(value, now), parseTaskId(value), SORTERS, PRIORITIES, STATUSES
 - validateState(state), STORAGE_VERSION, DEFAULT_FILENAME, PATH_ENVIRONMENT_VARIABLE
 - TaskflowError, ValidationError, NotFoundError, StorageError
-- CLI commands: add, list, done, undo, edit, remove, search, stats, tags, today, next, clear, help; options -f/--file, -p, -t/--tag, -d, -a/--all, --done, --overdue, -s, --title, --clear-tags, --clear-due, --json
+- CLI commands: add, list, done, undo, edit, remove, search, stats, tags, today, week, next, clear, help; options -f/--file, -p, -t/--tag, -d, -a/--all, --done, --overdue, -s, --title, --clear-tags, --clear-due, --json
 
 ## How it works
 
@@ -561,5 +563,5 @@ Each test file is a node:test suite using node:assert/strict. The CLI tests buil
 - Rollback behaviour is tested by passing a fake storage object whose save() throws; in-memory state must be restored after a failed complete() or remove().
 - CLI tests match exact whitespace in the table output with regexes; column spacing changes will break them.
 - The tags command test expects the message 'No tags on open tasks' when there are none, and counts only open tasks, so changes to tags output or done-task filtering break it.
-- The test for missing task ids in cli.test.js has an extra leading space of indentation before its it() call, which is inconsistent with the rest of the file.
+- The test named 'reports missing tasks without changing anything' in cli.test.js checks that removing a nonexistent id (9) fails with 'no task with id 9' and leaves other tasks intact. Its it() call has an extra leading space of indentation, which is inconsistent with the rest of the file.
 - The first CLI test expects 'add' with an invalid date to return EXIT_ERROR and print 'invalid date', but the add command is passed a title made of several words plus options; argument parsing is part of what is being tested.

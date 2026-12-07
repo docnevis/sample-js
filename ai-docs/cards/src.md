@@ -1,7 +1,7 @@
 ---
 module: src/
 files: 6
-source: 76653923faadda59
+source: b56c5cfa1cde28a3
 generated_by: DocNevis (claude-haiku-5-5)
 ---
 
@@ -29,7 +29,7 @@ Taskflow core library and CLI for managing a personal to-do list stored as JSON:
 - parseDueDate(value, now), parseTaskId(value), SORTERS, PRIORITIES, STATUSES
 - validateState(state), STORAGE_VERSION, DEFAULT_FILENAME, PATH_ENVIRONMENT_VARIABLE
 - TaskflowError, ValidationError, NotFoundError, StorageError
-- CLI commands: add, list, done, undo, edit, remove, search, stats, tags, today, next, clear, help; options -f/--file, -p, -t/--tag, -d, -a/--all, --done, --overdue, -s, --title, --clear-tags, --clear-due, --json
+- CLI commands: add, list, done, undo, edit, remove, search, stats, tags, today, week, next, clear, help; options -f/--file, -p, -t/--tag, -d, -a/--all, --done, --overdue, -s, --title, --clear-tags, --clear-due, --json
 
 ## How it works
 

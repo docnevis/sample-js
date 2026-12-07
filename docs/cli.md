@@ -20,6 +20,7 @@ Every taskflow subcommand and option, with its arguments and defaults.
 | `tags` | none | Lists tags on open tasks with their counts, sorted by count. | run |
 | `today` | none | Shows open tasks that are due today. | run |
 | `undo` | <id...> | Reopens one or more completed tasks. | run |
+| `week` | none | Lists open tasks due within the next 7 days. | run |
 <!-- docnevis:end -->
 
 ## Options

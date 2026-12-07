@@ -6,13 +6,13 @@ the text outside them freely.
 
 ## Overview
 
-<!-- docnevis:begin id=agents-overview source=70da868e4deb6114 -->
+<!-- docnevis:begin id=agents-overview source=6342d517674e89ed -->
 taskflow is a task manager for Node.js 18.18 or newer. You can use it as a command-line tool (`taskflow`) or as an ES module library built around `TaskManager`. Tasks have a title, priority, tags, an optional due date and a status (open or done), and are saved to a JSON file through `JsonFileStorage`. The CLI chooses the file from `-f`/`--file`, then `$TASKFLOW_FILE`, then `~/.taskflow.json`. It exits with `EXIT_OK` (0), `EXIT_ERROR` (1) or `EXIT_USAGE` (2). The code is split into three directories: `bin/` holds the `taskflow` executable, `src/` holds the library and CLI (`cli.js`, `taskManager.js`, `storage.js`, `errors.js`, with `src/index.js` as the entry point), and `tests/` holds tests that run on Node's built-in test runner.
 <!-- docnevis:end -->
 
 ## Commands
 
-<!-- docnevis:begin id=agents-commands source=70da868e4deb6114 -->
+<!-- docnevis:begin id=agents-commands source=6342d517674e89ed -->
 - `npm install`: Install dependencies
 - `npm start`: Run the CLI from source
 - `npm test`: Run tests (node --test)
@@ -32,8 +32,8 @@ taskflow is a task manager for Node.js 18.18 or newer. You can use it as a comma
 ## What the code defines
 
 <!-- docnevis:begin id=agents-facts -->
-- **cli_command** (13): A subcommand the taskflow CLI accepts (e.g. add, list, done), identified from argument parsing or command dispatch logic. Documented in `README.md`, `docs/cli.md`, `docs/data-model.md`.
-  `add`, `clear`, `done`, `edit`, `help`, `list`, `next`, `remove`, `search`, `stats`, `tags`, `today`, `undo`
+- **cli_command** (14): A subcommand the taskflow CLI accepts (e.g. add, list, done), identified from argument parsing or command dispatch logic. Documented in `README.md`, `docs/cli.md`, `docs/data-model.md`.
+  `add`, `clear`, `done`, `edit`, `help`, `list`, `next`, `remove`, `search`, `stats`, `tags`, `today`, `undo`, `week`
 - **cli_option** (12): A command-line flag or option parsed by the CLI, including its short/long form and default value. Documented in `README.md`, `docs/cli.md`, `docs/data-model.md`.
   `all`, `clear-due`, `clear-tags`, `done`, `due`, `file`, `json`, `overdue`, `priority`, `sort`, `tag`, `title`
 - **public_export** (20): A function, class, or constant exported from the package entry point or re-exported modules that forms the public library API. Documented in `README.md`, `docs/api.md`, `docs/data-model.md`.

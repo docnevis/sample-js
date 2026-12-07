@@ -2,9 +2,9 @@
   "version": 1,
   "sources": {
     "github.com/docnevis/sample-js": {
-      "commit": "1010eda3278194077e8cbcee7dcbbdf7f4687464",
-      "facts_sha256": "6f1a20134ed9955226e5a189e172966acd299f030a448c851ed83f30a9342f7f",
-      "synced_at": "2026-12-05T15:50:25+00:00"
+      "commit": "d6e0c25c42da1e6215472efd5fd8a5c9bebb7d0e",
+      "facts_sha256": "1ad0e4b9bb415a9c141e981fb327f1d5cd77f67d957977e1f166b7ee55852c29",
+      "synced_at": "2026-12-07T10:56:06+00:00"
     }
   }
 }

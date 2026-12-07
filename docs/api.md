@@ -22,7 +22,7 @@ Public exports of the taskflow package and the errors it throws.
 | `STATUSES` | constant | ['todo', 'done'] | src/task.js |
 | `STORAGE_VERSION` | constant | 1 | src/storage.js |
 | `StorageError` | class | (message, options) | src/errors.js |
-| `Task` | class | ({ id, title, priority = 'medium', tags = [], due = null, status = 'todo', createdAt = new Date(), completedAt = null }) | src/task.js |
+| `Task` | class | constructor({ id, title, priority = 'medium', tags = [], due = null, status = 'todo', createdAt = new Date(), completedAt = null }) | src/task.js |
 | `TaskflowError` | class | (message, options) | src/errors.js |
 | `TaskManager` | class | (storage, { clock = () => new Date() } = {}) | src/taskManager.js |
 | `validateState` | function | validateState(state) | src/storage.js |
