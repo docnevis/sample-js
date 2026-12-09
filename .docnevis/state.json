@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "sources": {
+    "github.com/docnevis/sample-js": {
+      "commit": "58b5977d09378b83df5383bbd180a15f4d4d197f",
+      "facts_sha256": "1ad0e4b9bb415a9c141e981fb327f1d5cd77f67d957977e1f166b7ee55852c29",
+      "synced_at": "2026-12-09T20:32:01+00:00"
+    }
+  }
+}
